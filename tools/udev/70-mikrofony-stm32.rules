@@ -1,0 +1,20 @@
+# Reguły udev dla projektu mikrofony (STM32H743 WeAct)
+# Instalacja:
+#   sudo cp tools/udev/70-mikrofony-stm32.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# Numer 70 jest celowy: TAG+="uaccess" działa tylko w regułach < 73.
+
+# Bootloader systemowy STM32 w trybie USB DFU (BOOT0)
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0664", GROUP="plugdev", TAG+="uaccess"
+
+# ST-LINK V2 (także chińskie klony), V2-1, V3
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", MODE="0664", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="374b", MODE="0664", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="374e", MODE="0664", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="374f", MODE="0664", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3753", MODE="0664", GROUP="plugdev", TAG+="uaccess"
+
+# Nasz firmware: USB CDC (domyślne VID/PID ST z CubeMX: 0483:5740)
+# - ModemManager ma nie wysyłać do niego komend AT,
+# - stała nazwa /dev/mikrofony obok /dev/ttyACMx.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0660", GROUP="dialout", SYMLINK+="mikrofony"

@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Build firmware (CMake/Ninja)
+firmware/build/
+*.bin
+*.hex
+*.map
+
+# Nagrania i logi z testów (duże pliki)
+data/
+tools/tests/build/
+
+# CubeMX / edytory
+firmware/.mxproject.bak
+.vscode/*.log
+.settings/
+
+# Zrzuty ekranu wklejane do katalogu głównego
+/Pasted image*.png
+/IMG_*
+*.su
